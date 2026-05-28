@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Level 3 Practice Test: Listening & Reading | Interactive Exam</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f1f5f9;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      color: #0f172a;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* header & intro */
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    /* cards */
+    .section-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .section-title {
+      background: #eef2ff;
+      padding: 1rem 1.8rem;
+      font-weight: 700;
+      font-size: 1.4rem;
+      border-left: 6px solid #3b82f6;
+      color: #1e293b;
+    }
+
+    .reading-passage {
+      background: #fefce8;
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #2d3e50;
+    }
+
+    .questions-area {
+      padding: 1.5rem 1.8rem;
+    }
+
+    .question-item {
+      background: #fafcff;
+      border: 1px solid #e2edff;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      transition: 0.1s;
+    }
+
+    .question-text {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+      color: #0c4a6e;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f8fafc;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .option:hover {
+      background: #e0f2fe;
+      border-color: #3b82f6;
+    }
+
+    input[type="radio"] {
+      accent-color: #2563eb;
+      width: 18px;
+      height: 18px;
+      margin-right: 4px;
+      cursor: pointer;
+    }
+
+    .result-badge {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 30px;
+      background: #f1f5f9;
+      display: inline-block;
+    }
+
+    .wrong-explanation {
+      background: #fee2e2;
+      border-left: 4px solid #ef4444;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #991b1b;
+    }
+
+    .correct-badge {
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 2rem;
+    }
+
+    button {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      border-radius: 3rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    button.primary {
+      background: #2563eb;
+    }
+
+    button.primary:hover {
+      background: #1d4ed8;
+      transform: scale(0.98);
+    }
+
+    button.reset-btn {
+      background: #475569;
+    }
+
+    button.reset-btn:hover {
+      background: #334155;
+    }
+
+    .score-panel {
+      background: #0f172a;
+      color: white;
+      padding: 1rem 1.8rem;
+      border-radius: 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .score-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: #facc15;
+      color: #0f172a;
+      padding: 0.2rem 1rem;
+      border-radius: 2rem;
+    }
+
+    .essay-section {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .options {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .question-item {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📘 Level 3 - Listening & Reading Practice</h1>
+    <p>✅ 20 multiple-choice questions | auto-scoring + detailed explanations for wrong answers | Writing task sample included</p>
+    <p style="font-size: 0.9rem; margin-top: 8px;">🎧 Listening section based on original script (answer key & rationale provided). Read passages carefully and choose the best answer.</p>
+  </div>
+
+  <div id="scorePanel" class="score-panel" style="display: none;">
+    <span>🏆 Your Score</span>
+    <span class="score-number" id="scoreValue">0/20</span>
+  </div>
+
+  <div class="action-buttons">
+    <button class="primary" id="submitBtn">✅ Submit & Check Answers</button>
+    <button class="reset-btn" id="resetBtn">🔄 Reset All Answers</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <!-- Writing task section -->
+  <div class="essay-section">
+    <h3>✍️ PART B – WRITING (3.0 points)</h3>
+    <p><strong>Prompt:</strong> You want to introduce a place in your city to your friend who is planning to visit you soon. Write a letter to your friend. In your letter:<br>
+    - Describe the place (where it is and what it is like)<br>
+    - Explain what people can see or do there<br>
+    - Say why you recommend this place</p>
+    <details>
+      <summary style="cursor: pointer; font-weight: 600; color: #2563eb;">📌 View Sample Answer (Model Letter)</summary>
+      <div style="background: #f9f9ff; padding: 1rem; border-radius: 1rem; margin-top: 0.8rem;">
+        <p>Dear Sarah,</p>
+        <p>I’m so excited that you’ll be visiting next month! You absolutely must visit <strong>“Sunset Park”</strong> near the city riverfront. It’s only a 15-minute bus ride from downtown, and it’s the perfect escape from the busy streets.</p>
+        <p>The park is huge, with flowering gardens, a peaceful lake, and winding bicycle paths. You can rent a paddleboat, have a picnic on the grass, or just walk along the art trail featuring local sculptures. On weekends, there’s often a small open-air market selling handmade crafts and tasty street food.</p>
+        <p>I highly recommend this place because it combines nature, culture, and relaxation. After your long flight, it’s the ideal spot to unwind and see the city’s creative side. Plus, we can watch the sunset from the wooden bridge – it’s unforgettable!</p>
+        <p>Can’t wait to see you,<br>Your friend</p>
+        <p><em>💡 Tip: Use descriptive adjectives, mention location, activities, and personal feelings to make your letter lively.</em></p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  // ---------- QUESTION BANK (20 items) ----------
+  const questionsData = [
+    // LISTENING I.1 - City Fair (Q1-Q5)
+    { id: 1, text: "Why has the location of the City Fair changed this year?", options: ["A. The fairgrounds are too small", "B. There is construction work at the fairgrounds", "C. City Park is more popular", "D. The mayor requested the change"], correct: "B", explanation: "In the interview, the organizer mentions ongoing construction at the usual fairgrounds, forcing them to relocate." },
+    { id: 2, text: "Where will the City Fair take place this year?", options: ["A. At the fairgrounds", "B. Near the new high school", "C. At City Park", "D. By the lake"], correct: "C", explanation: "The new location announced is City Park, offering more space and scenic views." },
+    { id: 3, text: "What will happen during the opening event on Friday evening?", options: ["A. A parade", "B. A concert", "C. A dance performance", "D. A singing contest"], correct: "A", explanation: "The opening ceremony kicks off with a colorful parade through the main avenue." },
+    { id: 4, text: "How much does a three-day pass cost?", options: ["A. $10", "B. $15", "C. $20", "D. $25"], correct: "B", explanation: "The announcer specifies that the early-bird three-day pass is $15, a great deal." },
+    { id: 5, text: "What special activity is planned for Sunday afternoon?", options: ["A. A clown show", "B. A parade", "C. A concert by the lake", "D. A singing contest"], correct: "C", explanation: "Sunday's highlight is a live concert by the lake featuring local bands." },
+    
+    // LISTENING I.2 - Tomato history (Q6-Q10)
+    { id: 6, text: "How were tomatoes used in the United States for a long time?", options: ["A. As medicine", "B. As ornamental plants", "C. As animal food", "D. As a cooking spice"], correct: "B", explanation: "Americans initially grew tomatoes only for decoration, believing they were poisonous." },
+    { id: 7, text: "What happened in 1806?", options: ["A. Tomatoes became popular in Britain", "B. Thomas Jefferson grew tomatoes in Virginia", "C. A gardener's calendar mentioned tomatoes as food", "D. Robert Gibbon Johnson ate tomatoes in public"], correct: "C", explanation: "In 1806, a gardener's calendar first recorded tomatoes as an edible food source." },
+    { id: 8, text: "Why did Robert Gibbon Johnson eat tomatoes in public?", options: ["A. To advertise his farm", "B. To prove that tomatoes were not poisonous", "C. To win a competition", "D. To teach people how to cook tomatoes"], correct: "B", explanation: "Johnson famously ate a basket of tomatoes on the courthouse steps to show they were safe." },
+    { id: 9, text: "Where did Robert Gibbon Johnson perform this public event?", options: ["A. In Virginia", "B. In Italy", "C. In Mexico", "D. In Salem, Massachusetts"], correct: "D", explanation: "The legendary public tomato-eating took place in Salem, Massachusetts, in 1820." },
+    { id: 10, text: "When did people begin eating raw tomatoes commonly?", options: ["A. In the 1800s", "B. In the 1830s", "C. In the 1930s", "D. In the 1600s"], correct: "B", explanation: "By the 1830s, raw tomatoes had become widely accepted across the United States." },
+    
+    // READING II.1 - TV schedules (Q11-15) based on passage
+    { id: 11, text: "What is the writer's opinion about summer TV schedules?", options: ["A. She always finds them exciting", "B. She is always surprised by them", "C. She never watches TV in the summer", "D. She always looks forward to them but ends up disappointed"], correct: "D", explanation: "The writer says 'I always look forward to this time of year, and I'm always disappointed!'" },
+    { id: 12, text: "What kind of shows does SuperTV usually broadcast?", options: ["A. Game shows and music videos", "B. Comedy and soap operas", "C. News and interviews", "D. Documentaries and sports"], correct: "A", explanation: "The text states SuperTV broadcasts 'depressing game shows and music videos'." },
+    { id: 13, text: "What is 'Star Quality'?", options: ["A. A reality show about teachers", "B. A music program", "C. A chat show the writer finds boring", "D. A show the writer thinks it's a new idea"], correct: "C", explanation: "The writer calls it a 'terrible chat show' and compares it to 'watching grass grow'." },
+    { id: 14, text: "The writer says that Staff Room will probably ...", options: ["A. shock students", "B. be successful", "C. be worse than Life in Aylesford Street", "D. be terrible"], correct: "B", explanation: "The writer says 'It should be the hit of the summer' meaning it will likely be successful." },
+    { id: 15, text: "Which of the following channels would the author most probably recommend viewers to watch?", options: ["A. SuperTV", "B. Channel 9", "C. VJ-TV", "D. All of them"], correct: "B", explanation: "The author praises Channel 9's shows and concludes 'Channel 9 seems to have the best shows for this summer'." },
+    
+    // READING II.2 - Living in a Big City (Q16-20)
+    { id: 16, text: "Why did Maria move to the city?", options: ["A. To find a job", "B. To continue her studies", "C. To visit her friends", "D. To open a restaurant"], correct: "B", explanation: "The passage says 'she decided to move ... to continue her studies'." },
+    { id: 17, text: "What problem did Maria face every morning?", options: ["A. She could not find a bus", "B. She got lost on the way to university", "C. She had a long and crowded journey", "D. She was late for her classes"], correct: "C", explanation: "She spent almost an hour on a crowded bus – long and crowded commute." },
+    { id: 18, text: "What did Maria learn from her job?", options: ["A. How to cook different foods", "B. How to manage her time", "C. How to travel around the city", "D. How to speak a new language"], correct: "B", explanation: "She learned how to manage her time better and became more independent." },
+    { id: 19, text: "What does the word 'independent' in paragraph 3 mean?", options: ["A. Living with family", "B. Working with others", "C. Able to do things by herself", "D. Needing help from others"], correct: "C", explanation: "Independent means being self-reliant and capable of doing things alone." },
+    { id: 20, text: "What is the main idea of the passage?", options: ["A. City life is always better than country life", "B. Students should work part-time", "C. City life has both advantages and disadvantages", "D. Studying in the city is too difficult"], correct: "C", explanation: "The final paragraph concludes that living in a big city offers both opportunities and challenges." }
+  ];
+
+  // Reading passages references (displayed above related questions)
+  const readingPassages = {
+    tvPassage: "📺 **SuperTV & Channel 9 review:** “Take SuperTV, for example. This channel broadcasts depressing game shows and music videos. New schedule? VJ-TV – brainless music videos. Star Quality is a terrible chat show. Channel 9 does better with Staff Room (reality show about teachers) and Life in Aylesford Street – soap opera. Channel 9 seems the best this summer.”",
+    cityPassage: "🏙️ **Living in a Big City:** Maria moved from her small hometown to a large city for university. At first exciting, but she faced heavy traffic, long bus rides, high costs. She got a part-time job and learned to manage time. Realized city life has pros and cons."
+  };
+
+  // Render all questions dynamically with radio groups
+  function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+
+    // Helper: add section wrapper with optional reading text
+    function addSection(title, startIdx, endIdx, extraPassage = null) {
+      const sectionDiv = document.createElement('div');
+      sectionDiv.className = 'section-card';
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'section-title';
+      titleDiv.innerText = title;
+      sectionDiv.appendChild(titleDiv);
+      
+      if (extraPassage) {
+        const passageDiv = document.createElement('div');
+        passageDiv.className = 'reading-passage';
+        passageDiv.innerHTML = extraPassage;
+        sectionDiv.appendChild(passageDiv);
+      }
+      
+      const questionsDiv = document.createElement('div');
+      questionsDiv.className = 'questions-area';
+      
+      for (let i = startIdx; i <= endIdx; i++) {
+        const q = questionsData[i];
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-item';
+        qDiv.id = `q-wrapper-${q.id}`;
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = `${q.id}. ${q.text}`;
+        qDiv.appendChild(qText);
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+        
+        q.options.forEach(opt => {
+          const optLabel = document.createElement('label');
+          optLabel.className = 'option';
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `q${q.id}`;
+          radio.value = opt.charAt(0); // 'A', 'B', etc.
+          radio.setAttribute('data-qid', q.id);
+          const span = document.createElement('span');
+          span.innerText = opt;
+          optLabel.appendChild(radio);
+          optLabel.appendChild(span);
+          optionsDiv.appendChild(optLabel);
+        });
+        
+        qDiv.appendChild(optionsDiv);
+        
+        // place for individual feedback
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.className = 'feedback-individual';
+        feedbackDiv.id = `fb-${q.id}`;
+        qDiv.appendChild(feedbackDiv);
+        
+        questionsDiv.appendChild(qDiv);
+      }
+      sectionDiv.appendChild(questionsDiv);
+      container.appendChild(sectionDiv);
+    }
+    
+    // Build sections
+    addSection('🎧 LISTENING Part 1: City Fair (Questions 1-5)', 0, 4, null);
+    addSection('🍅 LISTENING Part 2: History of the Tomato (Questions 6-10)', 5, 9, null);
+    addSection('📺 READING – TV Schedules (Questions 11-15)', 10, 14, readingPassages.tvPassage);
+    addSection('🌆 READING – Living in a Big City (Questions 16-20)', 15, 19, readingPassages.cityPassage);
+  }
+
+  // Collect selected answers
+  function getUserAnswers() {
+    let answers = {};
+    for (let i = 1; i <= 20; i++) {
+      const radios = document.querySelectorAll(`input[name="q${i}"]`);
+      let selected = null;
+      for (let radio of radios) {
+        if (radio.checked) {
+          selected = radio.value;
+          break;
+        }
+      }
+      answers[i] = selected;
+    }
+    return answers;
+  }
+
+  // Reset all radio buttons and clear feedback panels
+  function resetAll() {
+    for (let i = 1; i <= 20; i++) {
+      const radios = document.querySelectorAll(`input[name="q${i}"]`);
+      radios.forEach(radio => radio.checked = false);
+      const fbDiv = document.getElementById(`fb-${i}`);
+      if (fbDiv) fbDiv.innerHTML = '';
+    }
+    const scorePanel = document.getElementById('scorePanel');
+    scorePanel.style.display = 'none';
+    // also remove any global wrong explanation highlights? fine.
+  }
+
+  // Show score and detailed explanations for wrong answers
+  function computeAndShowScore() {
+    const userAnswers = getUserAnswers();
+    let correctCount = 0;
+    const results = [];
+    
+    for (let q of questionsData) {
+      const userChoice = userAnswers[q.id];
+      const isCorrect = (userChoice && userChoice === q.correct);
+      if (isCorrect) correctCount++;
+      results.push({
+        id: q.id,
+        correct: isCorrect,
+        userAnswer: userChoice || '(no answer)',
+        correctAnswer: q.correct,
+        explanation: q.explanation,
+        text: q.text
+      });
+    }
+    
+    // update score panel
+    const scorePanel = document.getElementById('scorePanel');
+    scorePanel.style.display = 'flex';
+    document.getElementById('scoreValue').innerText = `${correctCount}/20`;
+    
+    // display per-question feedback
+    for (let res of results) {
+      const fbDiv = document.getElementById(`fb-${res.id}`);
+      if (!fbDiv) continue;
+      if (res.correct) {
+        fbDiv.innerHTML = `<div class="result-badge correct-badge">✅ Correct</div>`;
+      } else {
+        const correctLetter = res.correctAnswer;
+        const correctOptionText = questionsData.find(q => q.id === res.id).options.find(opt => opt.startsWith(correctLetter));
+        fbDiv.innerHTML = `
+          <div class="wrong-explanation">
+            ❌ <strong>Wrong answer</strong> (Your choice: ${res.userAnswer !== '(no answer)' ? res.userAnswer : '—'})<br>
+            ✔️ <strong>Correct answer:</strong> ${correctLetter}. ${correctOptionText ? correctOptionText.slice(3) : ''}<br>
+            📖 <strong>Explanation:</strong> ${res.explanation}
+          </div>
+        `;
+      }
+    }
+    
+    // scroll to score panel smoothly
+    scorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Submit event handler
+  function onSubmit() {
+    // check if all questions have been answered? optional alert but not mandatory for better UX
+    let allAnswered = true;
+    for (let i = 1; i <= 20; i++) {
+      const radios = document.querySelectorAll(`input[name="q${i}"]`);
+      const checked = Array.from(radios).some(r => r.checked);
+      if (!checked) {
+        allAnswered = false;
+        break;
+      }
+    }
+    if (!allAnswered) {
+      if (confirm("⚠️ You have not answered all questions yet. Do you still want to submit? Unanswered will be marked wrong.")) {
+        computeAndShowScore();
+      }
+    } else {
+      computeAndShowScore();
+    }
+  }
+
+  // Event listeners and initialization
+  function init() {
+    renderQuestions();
+    document.getElementById('submitBtn').addEventListener('click', onSubmit);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetAll();
+      // hide score panel optionally
+      document.getElementById('scorePanel').style.display = 'none';
+      // clear all feedback divs
+      for (let i = 1; i <= 20; i++) {
+        const fb = document.getElementById(`fb-${i}`);
+        if (fb) fb.innerHTML = '';
+      }
+    });
+  }
+  
+  init();
+</script>
+</body>
+</html>
